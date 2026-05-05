@@ -5,11 +5,10 @@ import { Button } from "@/components/ui/button";
 export default function Home() {
     return (
         <main className="flex h-full bg-slate-950 justify-center items-center flex-col">
-            <RenderGems />
+            <h1 className="absolute top-4 text-2xl w-full justify-center font-medium text-white">
+                <RenderGems />
+            </h1>
             <GemCarousel />
-            <Button className="cursor-pointer p-8 text-2xl" variant="destructive">
-                That was the wrong move
-            </Button>
         </main>
     );
 }

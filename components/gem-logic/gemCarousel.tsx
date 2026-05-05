@@ -48,7 +48,7 @@ export default function GemCarousel() {
     const [isSpinning, setIsSpinning] = useState(false);
     const [selectedGem, setSelectedGem] = useState<Gem | null>(null);
 
-    const addGem = useGemStore((state) => state.addGem);
+    const { addGem, rollCredits, useRollCredits } = useGemStore((state) => state);
 
     // const spinCarousel = () => {
     //     if (!api || isSpinning) return;
@@ -78,6 +78,13 @@ export default function GemCarousel() {
 
     const spinCarousel = () => {
         if (!api || isSpinning) return;
+
+        const usedCredit = useRollCredits();
+
+        if (!usedCredit) {
+            setSelectedGem(null);
+            return;
+        }
 
         setIsSpinning(true);
         setSelectedGem(null);
@@ -155,11 +162,15 @@ export default function GemCarousel() {
 
             <Button
                 onClick={spinCarousel}
-                disabled={isSpinning}
+                disabled={isSpinning || rollCredits <= 0}
                 className="cursor-pointer p-8 mt-5 text-2xl bg-blue-800 hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed"
                 variant="default"
             >
-                {isSpinning ? "Spinning..." : "Spin for Gem"}
+                {isSpinning
+                    ? "Spinning..."
+                    : rollCredits > 0
+                      ? `Spin for Gem (${rollCredits})`
+                      : "Complete a Task First"}
             </Button>
 
             {selectedGem && (

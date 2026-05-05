@@ -17,7 +17,7 @@ export default function RenderGems() {
     if (!mounted) return null;
 
     return (
-        <div className="flex gap-4 mb-8">
+        <div className="flex gap-4 justify-center items-center p-4">
             <IndividualGem gem="amethyst" count={gems.amethyst} />
             <IndividualGem gem="sapphire" count={gems.sapphire} />
             <IndividualGem gem="emerald" count={gems.emerald} />
